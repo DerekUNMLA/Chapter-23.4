@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback Loop Simulator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9fafb;
+      color: #1f2937;
+      max-width: 800px;
+      margin: auto;
+      padding: 2rem;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .scenario {
+      background: #e0f2fe;
+      border-left: 4px solid #0284c7;
+      padding: 1rem;
+      margin-bottom: 2rem;
+    }
+    .question {
+      margin-bottom: 1.5rem;
+    }
+    label {
+      font-weight: bold;
+    }
+    select {
+      width: 100%;
+      padding: 0.5rem;
+      margin-top: 0.25rem;
+      font-size: 1rem;
+    }
+    .feedback {
+      margin-top: 0.5rem;
+      font-weight: bold;
+    }
+    .correct {
+      color: green;
+    }
+    .incorrect {
+      color: red;
+    }
+    button {
+      display: block;
+      margin: 2rem auto 0;
+      padding: 0.5rem 1.5rem;
+      font-size: 1rem;
+      background-color: #0284c7;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0369a1;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔁 Feedback Loop Simulator</h1>
+
+  <div class="scenario">
+    <p><strong>Scenario:</strong> You’re walking outside on a hot summer day. As your body temperature rises, your body works to bring it back to normal.</p>
+    <p><strong>Challenge:</strong> Fill in the feedback loop by selecting the correct roles for each part of the system.</p>
+  </div>
+
+  <div class="question">
+    <label>1. What acts as the <u>sensor</u> that detects the temperature increase?</label>
+    <select id="sensor">
+      <option value="">-- Select --</option>
+      <option value="Hypothalamus">Hypothalamus</option>
+      <option value="Thermoreceptors">Thermoreceptors</option>
+      <option value="Sweat glands">Sweat glands</option>
+    </select>
+    <div id="feedback1" class="feedback"></div>
+  </div>
+
+  <div class="question">
+    <label>2. What is the <u>control center</u> that processes the information?</label>
+    <select id="control">
+      <option value="">-- Select --</option>
+      <option value="Sweat glands">Sweat glands</option>
+      <option value="Spinal cord">Spinal cord</option>
+      <option value="Hypothalamus">Hypothalamus</option>
+    </select>
+    <div id="feedback2" class="feedback"></div>
+  </div>
+
+  <div class="question">
+    <label>3. What is the <u>effector</u> that acts to cool the body down?</label>
+    <select id="effector">
+      <option value="">-- Select --</option>
+      <option value="Thermoreceptors">Thermoreceptors</option>
+      <option value="Muscles">Muscles</option>
+      <option value="Sweat glands">Sweat glands</option>
+    </select>
+    <div id="feedback3" class="feedback"></div>
+  </div>
+
+  <button onclick="checkAnswers()">Check My Loop</button>
+
+  <script>
+    function checkAnswers() {
+      const sensor = document.getElementById("sensor").value;
+      const control = document.getElementById("control").value;
+      const effector = document.getElementById("effector").value;
+
+      const feedback1 = document.getElementById("feedback1");
+      const feedback2 = document.getElementById("feedback2");
+      const feedback3 = document.getElementById("feedback3");
+
+      // Sensor
+      if (sensor === "Thermoreceptors") {
+        feedback1.textContent = "✅ Correct! Thermoreceptors detect temperature change.";
+        feedback1.className = "feedback correct";
+      } else {
+        feedback1.textContent = "❌ Not quite. The sensor is what detects the change.";
+        feedback1.className = "feedback incorrect";
+      }
+
+      // Control Center
+      if (control === "Hypothalamus") {
+        feedback2.textContent = "✅ Correct! The hypothalamus processes the signal.";
+        feedback2.className = "feedback correct";
+      } else {
+        feedback2.textContent = "❌ Try again. Which part of the brain regulates homeostasis?";
+        feedback2.className = "feedback incorrect";
+      }
+
+      // Effector
+      if (effector === "Sweat glands") {
+        feedback3.textContent = "✅ Correct! Sweat glands reduce body temperature.";
+        feedback3.className = "feedback correct";
+      } else {
+        feedback3.textContent = "❌ Think: What physically cools the body?";
+        feedback3.className = "feedback incorrect";
+      }
+    }
+  </script>
+
+
+</body></html>
